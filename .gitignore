@@ -98,4 +98,3 @@ lib64
 .env.production.local
 
 .hegel/
-storybook-static/

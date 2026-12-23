@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Editor tests</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Draft.js 0.10 uses fbjs, which expects a browser global.
+      window.global = window
+    </script>
+    <script type="module" src="./fixture.tsx"></script>
+  </body>
+</html>

@@ -28,7 +28,7 @@ export default defineConfig({
   },
   lint: {
     plugins: ["oxc", "typescript", "unicorn"],
-    ignorePatterns: ["docs", "dist", "coverage", "storybook-static", "pasting"],
+    ignorePatterns: ["docs", "dist", "coverage", "pasting"],
     categories: { correctness: "error" },
   },
   plugins: [react()],

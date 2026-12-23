@@ -9,9 +9,9 @@ beforeAll(async () => {
 afterAll(async () => {
   await browser?.close()
 })
-async function openStory(name) {
+async function openFixture(name) {
   const page = await browser.newPage()
-  await page.goto(globalThis.storyURL + name)
+  await page.goto(globalThis.fixtureURL + name)
   await page.waitForSelector("[contenteditable=true]")
   const version = await page.evaluate(
     () => document.documentElement.dataset.draftVersion,
@@ -27,7 +27,7 @@ it.each([
   ["extended", "header-four", ["BOLD", "UNDERLINE"]],
   ["unfiltered", "header-four", ["BOLD", "UNDERLINE"]],
 ])("pastes rich HTML in %s mode", async (name, type, styles) => {
-  const page = await openStory(name)
+  const page = await openFixture(name)
   try {
     await page.focus("[contenteditable=true]")
     await page.evaluate(() => {
@@ -71,7 +71,7 @@ it("single-line paste joins generated paragraphs, keeps allowed styles and ignor
           maxSize: 6,
         }),
       )
-      const page = await openStory("single-line")
+      const page = await openFixture("single-line")
       try {
         await page.focus("[contenteditable=true]")
         await page.evaluate((lines) => {

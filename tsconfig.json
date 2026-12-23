@@ -20,6 +20,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "vite.config.mts", "stories", "tests", ".storybook/*.ts"],
+  "include": ["src", "vite.config.mts", "tests"],
   "exclude": ["docs"]
 }
