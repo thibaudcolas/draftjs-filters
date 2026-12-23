@@ -55,24 +55,23 @@ pnpm run
 
 ## Editor tests
 
-Run `pnpm test:ci` for Vite+ builds, TypeScript checks, Oxlint, Wagtail Stylelint, both Draft.js versions, and Chromium integration tests. Node 26 and pnpm 12 are development requirements. The demos still use React 16.14. Storybook 10 supports React 16 and reports an optional peer warning for Vite+ 1.
+Run `pnpm test:ci` for Vite+ builds, TypeScript checks, Oxlint, both Draft.js versions, and Chromium integration tests. Node 26 and pnpm 12 are development requirements. The demos still use React 16.14.
 
 ```sh
 pnpm test:versions
 pnpm test:properties
 DRAFTJS_VERSION=0.10 pnpm test:properties
-pnpm storybook
 ```
 
 [Hegel](https://github.com/hegeldev/hegel) generates up to 100 examples per property and shrinks failures. Local counterexamples are cached under `.hegel/`. Vitest loads Draft.js 0.11.7 by default and 0.10.5 with `DRAFTJS_VERSION=0.10`. Both suites run in CI with 100% coverage thresholds.
 
 The properties in `src/filters.property.test.ts` cover block and style allowlists, nested lists, word processor prefixes, Unicode offsets, link data, shared entities, atomic images, caret recovery and single-line paste. Browser tests compare the same HTML paste across the filtered, extended and unfiltered demos. Bombadil mixes HTML paste with keyboard and toolbar edits and checks the resulting block types, styles, depths and entities.
 
-Rebuild the static stories after changes. The browser tests serve them on a temporary loopback port. [Bombadil](https://bombadil.bot) runs separately from CI in headless Chrome. The default exploration lasts 15 seconds. A violation fails the Vitest test and prints a trace path.
+Vitest starts a temporary Vite server on localhost for the demo editors in `tests/fixture.tsx`. Both browser commands honor `DRAFTJS_VERSION`. [Bombadil](https://bombadil.bot) runs separately from CI in headless Chrome. The default exploration lasts 15 seconds. A violation fails the Vitest test and prints a trace path.
 
 ```sh
-DRAFTJS_VERSION=0.10 pnpm test:stories
-pnpm test:stories
+DRAFTJS_VERSION=0.10 pnpm test:browser
+pnpm test:browser
 pnpm test:bombadil
 BOMBADIL_TIME=2m pnpm test:bombadil
 pnpm exec bombadil browser inspect /path/to/trace.bin

@@ -5,5 +5,4 @@ dist/
 *.bundle.js
 
 pnpm-lock.yaml
-storybook-static/
 .hegel/
