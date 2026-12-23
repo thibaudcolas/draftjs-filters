@@ -232,8 +232,8 @@ importers:
         specifier: npm:draft-js@0.10.5
         version: draft-js@0.10.5(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       immutable:
-        specifier: ~3.7.6
-        version: 3.7.6
+        specifier: ~3.8.0
+        version: 3.8.4
       jest-diff:
         specifier: 29.7.0
         version: 29.7.0
@@ -2304,6 +2304,10 @@ packages:
   immutable@3.7.6:
     resolution: {integrity: sha512-AizQPcaofEtO11RZhPPHBOJRdo/20MKQF9mBLnVkBoyHi1/zXK8fzVdnEpSV9gxqtnh6Qomfp3F0xT5qP/vThw==}
     engines: {node: '>=0.8.0'}
+
+  immutable@3.8.4:
+    resolution: {integrity: sha512-ZQv17KolYrYmsDoDB8N67zhIKsNi9mGYlk96y/yuxyAqJB2hLzSGSM7k/sB0/ZvO4kx27U9+fBeD/XlLGh/uXQ==}
+    engines: {node: '>=0.10.0'}
 
   import-fresh@3.3.1:
     resolution: {integrity: sha512-TR3KfrTZTYLPB6jUjfx6MF9WcWrHL9su5TObK4ZkYgBdWKPOFoSoQIdEuTuR82pmtxH2spWG9h6etwfr1pLBqQ==}
@@ -5475,6 +5479,8 @@ snapshots:
   human-signals@8.0.1: {}
 
   immutable@3.7.6: {}
+
+  immutable@3.8.4: {}
 
   import-fresh@3.3.1:
     dependencies:
