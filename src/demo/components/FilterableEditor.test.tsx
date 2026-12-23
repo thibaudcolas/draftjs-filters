@@ -13,12 +13,11 @@ import {
   RichUtils,
   AtomicBlockUtils,
   ContentBlock,
+  ContentState,
 } from "draft-js"
 
 import FilterableEditor from "./FilterableEditor"
 import React from "react"
-
-import * as editor from "../../lib/filters/editor"
 
 describe("FilterableEditor", () => {
   let getItem: MockInstance<typeof Storage.prototype.getItem>
@@ -38,6 +37,7 @@ describe("FilterableEditor", () => {
   })
 
   afterEach(() => {
+    getItem.mockRestore()
     toggleInlineStyle.mockRestore()
     toggleBlockType.mockRestore()
     toggleLink.mockRestore()
@@ -176,54 +176,33 @@ describe("FilterableEditor", () => {
       expect(ref.current?.state.editorState).toBe(state)
     })
 
-    it("#filtered shouldFilterPaste", () => {
-      const spy = vi.spyOn(editor, "filterEditorState")
-      spy.mockImplementation((_, e) => e)
-
-      const state = EditorState.createEmpty()
-      const fakeState = {
-        getCurrentContent: () => state.getCurrentContent(),
-        getLastChangeType: () => "insert-fragment",
-      }
-      const ref = React.createRef<FilterableEditor>()
-      render(<FilterableEditor filtered extended={false} ref={ref} />)
-
-      ref.current?.onChange(fakeState as EditorState)
-
-      expect(editor.filterEditorState).toHaveBeenCalled()
-    })
-
-    it("#filtered shouldFilterPaste #extended", () => {
-      vi.spyOn(editor, "filterEditorState").mockImplementation((_, e) => e)
-
-      const state = EditorState.createEmpty()
-      const fakeState = {
-        getCurrentContent: () => state.getCurrentContent(),
-        getLastChangeType: () => "insert-fragment",
-      }
-      const ref = React.createRef<FilterableEditor>()
-      render(<FilterableEditor filtered extended ref={ref} />)
-
-      ref.current?.onChange(fakeState as EditorState)
-
-      expect(editor.filterEditorState).toHaveBeenCalled()
-    })
-
-    it("#filtered shouldFilterPaste to avoid multiline", () => {
-      vi.spyOn(editor, "condenseBlocks").mockImplementation((_, e) => e)
-
-      const state = EditorState.createEmpty()
-      const fakeState = {
-        getCurrentContent: () => state.getCurrentContent(),
-        getLastChangeType: () => "insert-fragment",
-      }
-      const ref = React.createRef<FilterableEditor>()
-      render(<FilterableEditor filtered extended multiline={false} ref={ref} />)
-
-      ref.current?.onChange(fakeState as EditorState)
-
-      expect(editor.condenseBlocks).toHaveBeenCalled()
-    })
+    it.each([
+      { extended: false, multiline: true, expected: "one two\nthree" },
+      { extended: true, multiline: true, expected: "one two\nthree" },
+      { extended: true, multiline: false, expected: "one two three" },
+    ])(
+      "filters pasted content with %o",
+      ({ extended, multiline, expected }) => {
+        const ref = React.createRef<FilterableEditor>()
+        render(
+          <FilterableEditor
+            filtered
+            extended={extended}
+            multiline={multiline}
+            ref={ref}
+          />,
+        )
+        const pasted = EditorState.push(
+          ref.current!.state.editorState,
+          ContentState.createFromText("one\ttwo\nthree"),
+          "insert-fragment",
+        )
+        ref.current!.onChange(pasted)
+        expect(
+          ref.current!.state.editorState.getCurrentContent().getPlainText(),
+        ).toBe(expected)
+      },
+    )
   })
 
   it("toggleStyle", () => {
