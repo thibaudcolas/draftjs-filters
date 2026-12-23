@@ -393,3 +393,36 @@ property(
     expect(result.getUndoStack()).toBe(pasted.getUndoStack())
   },
 )
+
+property("blank lines keep character metadata aligned when condensed", (tc) => {
+  const left = tc.draw(word)
+  const right = tc.draw(word)
+  const blanks = tc.draw(g.integers({ minValue: 1, maxValue: 4 }))
+  const last = block(right, "last")
+  last.inlineStyleRanges = [
+    { offset: 0, length: Array.from(right).length, style: "BOLD" },
+  ]
+  const blocks = [
+    block("", "leading"),
+    block(left),
+    ...Array.from({ length: blanks }, (_, i) => block("", "empty" + i)),
+    last,
+    block("", "trailing"),
+  ]
+  const state = EditorState.moveFocusToEnd(
+    EditorState.createWithContent(convertFromRaw({ blocks, entityMap: {} })),
+  )
+  const result = condenseBlocks(state, EditorState.createEmpty())
+  const row = result.getCurrentContent().getFirstBlock()
+  expect(row.getText()).toBe(left + " ".repeat(blanks + 1) + right + " ")
+  expect(row.getCharacterList().size).toBe(row.getLength())
+  expect(
+    convertToRaw(result.getCurrentContent()).blocks[0].inlineStyleRanges,
+  ).toEqual([
+    {
+      offset: Array.from(left).length + blanks,
+      length: Array.from(right).length + 1,
+      style: "BOLD",
+    },
+  ])
+})

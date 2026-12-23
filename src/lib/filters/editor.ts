@@ -169,7 +169,7 @@ export const condenseBlocks = (
   }
 
   let text = ""
-  let characterList: List<CharacterMetadata>
+  let characterList = List<CharacterMetadata>()
 
   // Calculate the condensed block text and character list,
   // making sure to insert a space between each block, with
@@ -177,15 +177,16 @@ export const condenseBlocks = (
   blockMap.forEach((block) => {
     // Atomic blocks should be ignored (stripped)
     if (block!.getType() !== "atomic") {
-      text = `${text}${text ? " " : ""}${block!.getText()}`
       const blockList = block!.getCharacterList()
-      characterList = characterList
-        ? (characterList.concat(
-            // Duplicate the CharacterMetadata of the block’s first character.
-            blockList.slice(0, 1),
-            blockList,
-          ) as List<CharacterMetadata>)
-        : blockList
+      if (text) {
+        text += " "
+        // Match the next character, or insert an unstyled space for a blank line.
+        characterList = characterList.push(
+          blockList.first() ?? CharacterMetadata.create(),
+        )
+      }
+      text += block!.getText()
+      characterList = characterList.concat(blockList) as List<CharacterMetadata>
     }
   })
 
