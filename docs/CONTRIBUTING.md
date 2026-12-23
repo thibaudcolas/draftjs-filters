@@ -97,3 +97,9 @@ PRs should use clear commit messages (conventional commits are preferred).
 ## Code style
 
 This project uses [Prettier](https://prettier.io/), [Oxlint](https://oxc.rs/), and [TypeScript](https://www.typescriptlang.org/). Please run formatting and linting before submitting changes.
+
+## Releases
+
+After CI succeeds for a push to `main`, including the Pages deployment, the Publish workflow checks out the tested commit, installs dependencies with pnpm, and rebuilds the package. Semantic-release updates the changelog and package version, publishes to npm using Trusted Publishing, and attaches the package tarball to the GitHub release.
+
+In the [npm package settings](https://www.npmjs.com/package/draftjs-filters/access), configure a GitHub Actions trusted publisher for owner `thibaudcolas`, repository `draftjs-filters`, and workflow filename `publish.yml`. Leave the environment name blank and enable direct publishing with `npm publish`. The workflow requests an OIDC token from GitHub and does not require an npm token secret.
