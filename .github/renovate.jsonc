@@ -1,0 +1,38 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+
+  // Run once a month.
+  "schedule": ["* * 22 * *"],
+  "timezone": "Etc/UTC",
+  "prConcurrentLimit": 10,
+
+  "labels": ["dependencies"],
+
+  "minimumReleaseAge": "7 days",
+
+  "dependencyDashboard": false,
+
+  // Periodically refresh pnpm-lock.yaml to catch transitive dependency updates.
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true,
+    "schedule": ["* * 22 * *"],
+  },
+
+  "packageRules": [
+    // Auto-merge GitHub Actions updates.
+    {
+      "matchCategories": ["ci"],
+      "automerge": true,
+      "groupName": "CI configuration dependencies",
+    },
+
+    // Auto-merge npm package updates.
+    {
+      "matchManagers": ["npm"],
+      "automerge": true,
+    },
+  ],
+}
