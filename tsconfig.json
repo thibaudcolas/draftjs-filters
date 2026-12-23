@@ -20,7 +20,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"],
-  "references": [{ "path": "./tsconfig.node.json" }],
+  "include": ["src", "vite.config.mts", "stories", "tests", ".storybook/*.ts"],
   "exclude": ["docs"]
 }

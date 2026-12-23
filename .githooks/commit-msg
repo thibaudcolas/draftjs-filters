@@ -3,4 +3,4 @@
 COMMIT_EDITMSG="$1"
 MESSAGE=$(cat $COMMIT_EDITMSG)
 
-npx commitlint -e "$COMMIT_EDITMSG"
+pnpm exec commitlint -e "$COMMIT_EDITMSG"

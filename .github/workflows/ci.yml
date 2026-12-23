@@ -21,31 +21,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: ".nvmrc"
-      - id: node-cache
-        uses: actions/cache@v3
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('**/.nvmrc') }}-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
-      - if: steps.node-cache.outputs.cache-hit != 'true'
-        run: npm ci
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
       # Test Git hooks in CI, to make sure script upgrades do not break them.
-      - run: npm run prepare
+      - run: pnpm hooks:install
       # Test commit message validation in CI.
-      - run: git log -1 --pretty=%B >> latest.log && ./.git/hooks/commit-msg latest.log
-      - run: DRAFTJS_VERSION=0.11 npm run test:ci
-      - run: DRAFTJS_VERSION=0.10 npm run test
-      - run: npx commitlint --from HEAD~${{ github.event.pull_request.commits }} --to HEAD
+      - run: git log -1 --pretty=%B >> latest.log && git hook run commit-msg -- latest.log
+      - run: pnpm test:ci
+      - run: pnpm exec commitlint --from HEAD~${{ github.event.pull_request.commits }} --to HEAD
         if: ${{ github.event_name == 'pull_request' }}
-      - run: npm run report:package
-      - run: mv coverage/lcov-report dist || true
-      - run: cat ./coverage/lcov.info | npx coveralls || true
+      - run: pnpm run report:package
+      - run: mv coverage/0.11/lcov-report dist || true
+      - run: cat ./coverage/0.11/lcov.info | pnpm dlx coveralls || true
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-      - run: npx semantic-release
+      - run: pnpm exec semantic-release
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

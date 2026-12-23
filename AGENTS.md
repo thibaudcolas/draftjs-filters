@@ -14,14 +14,14 @@ Run these before opening a PR:
 
 ```sh
 nvm use
-npm run lint
-npm run test
+pnpm run lint
+pnpm run test
 ```
 
 For larger changes, also run:
 
 ```sh
-npm run build
+pnpm run build
 ```
 
 ## Docs and tests

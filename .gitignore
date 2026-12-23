@@ -96,3 +96,6 @@ lib64
 .env.development.local
 .env.test.local
 .env.production.local
+
+.hegel/
+storybook-static/
