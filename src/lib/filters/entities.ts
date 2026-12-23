@@ -4,7 +4,6 @@ import {
   ContentState,
   EntityInstance,
 } from "draft-js"
-import { List } from "immutable"
 import { ATOMIC, IMAGE } from "../constants"
 
 /**
@@ -37,18 +36,18 @@ export const cloneEntities = (content: ContentState) => {
   let newContent = content
   const blockMap = newContent.getBlockMap()
 
-  const encounteredEntities: string[] = []
+  const encounteredEntities = new Set<string>()
 
   // Marks ranges that need cloning, because their entity has been encountered previously.
   const shouldCloneEntity = (firstChar: CharacterMetadata) => {
     const key = firstChar.getEntity()
 
     if (key) {
-      if (encounteredEntities.includes(key)) {
+      if (encounteredEntities.has(key)) {
         return true
       }
 
-      encounteredEntities.push(key)
+      encounteredEntities.add(key)
     }
 
     return false
@@ -71,18 +70,12 @@ export const cloneEntities = (content: ContentState) => {
       )
       const newKey = newContent.getLastCreatedEntityKey()
 
-      // Update all of the chars in the range with the new entity.
-      newChars = newChars.map((char, i) => {
-        const j = i as number
-        if (start <= j && j <= end) {
-          return CharacterMetadata.applyEntity(
-            char as CharacterMetadata,
-            newKey,
-          )
+      // Draft reports an exclusive end. Leave adjacent links and plain text intact.
+      newChars = newChars.withMutations((chars) => {
+        for (let i = start; i < end; i++) {
+          chars.set(i, CharacterMetadata.applyEntity(chars.get(i), newKey))
         }
-
-        return char
-      }) as List<CharacterMetadata>
+      })
 
       altered = true
     }
