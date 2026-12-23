@@ -1,4 +1,4 @@
-nodeLinker: hoisted
+virtualStoreType: global
 overrides:
   "isomorphic-fetch>node-fetch": "^2.7.0"
   "@types/react": "16.14.26"
