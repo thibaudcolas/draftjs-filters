@@ -84,7 +84,7 @@
     "test:properties": "vp test run property",
     "test:bombadil": "vp test run --config tests/vitest.config.ts bombadil",
     "test:browser": "vp test run --config tests/vitest.config.ts integration",
-    "hooks:install": "git config core.hooksPath .githooks"
+    "prepare": "vp config --no-agent"
   },
   "packageManager": "pnpm@12.18.0"
 }

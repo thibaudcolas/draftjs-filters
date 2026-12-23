@@ -21,8 +21,6 @@ nvm install
 nvm use
 npm install --global pnpm@12.18.0
 pnpm install --frozen-lockfile
-# Optional local commit hooks
-pnpm hooks:install
 ```
 
 ## Working on the project
@@ -77,6 +75,14 @@ BOMBADIL_TIME=2m pnpm test:bombadil
 pnpm exec bombadil browser inspect /path/to/trace.bin
 BOMBADIL_TRACE=/path/to/trace.bin pnpm test:bombadil
 ```
+
+## Git hooks
+
+A fresh `pnpm install` runs `vp config --no-agent` during `prepare` to install the [Vite+ Git hooks](https://viteplus.dev/guide/commit-hooks). Git runs the scripts in `.vite-hooks/` through the generated dispatcher in `.vite-hooks/_/`.
+
+Before each commit, `vp staged` runs the tasks in `vite.config.mts` in order. Prettier formats staged files and Oxlint checks JavaScript and TypeScript. Changes to code, snapshots, dependencies or the Node version run the suite on both Draft.js versions. Git checks staged whitespace and commitlint checks the commit message.
+
+If dependencies are already installed, run `pnpm run prepare` once. Use `pnpm exec vp hooks status` to check installation. Run `pnpm exec vp hooks disable` or `pnpm exec vp hooks enable` to change the setting for this clone. To skip hooks for one commit, use `VP_GIT_HOOKS=0 git commit`.
 
 ## Pull requests
 
