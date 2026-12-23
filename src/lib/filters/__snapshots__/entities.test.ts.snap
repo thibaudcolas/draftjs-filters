@@ -54,7 +54,7 @@ exports[`entities > #cloneEntities > works 1`] = `
       "entityRanges": [
         {
           "key": 3,
-          "length": 5,
+          "length": 4,
           "offset": 0,
         },
         {

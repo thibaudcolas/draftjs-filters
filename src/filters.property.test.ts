@@ -254,7 +254,7 @@ property(
   (tc) => {
     const parts = tc.draw(g.arrays(word, { minSize: 2, maxSize: 8 }))
     const blocks = parts.map((text, i) => ({
-      ...block(text, "b" + i),
+      ...block(text + "!", "b" + i),
       entityRanges: [{ offset: 0, length: Array.from(text).length, key: 0 }],
     }))
     const original = convertFromRaw({
@@ -264,6 +264,9 @@ property(
       },
     })
     const result = cloneEntities(original)
+    expect(convertToRaw(result).blocks.map((b) => b.entityRanges)).toEqual(
+      blocks.map((b, key) => [{ ...b.entityRanges[0], key }]),
+    )
     const keys = result.getBlocksAsArray().map((b) => b.getEntityAt(0))
     expect(new Set(keys).size).toBe(parts.length)
     for (const key of keys)
