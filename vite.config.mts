@@ -12,6 +12,14 @@ const draftPackage = version === "0.10" ? "draft-js-10" : "draft-js"
 const draftRoot = dirname(require.resolve(`${draftPackage}/package.json`))
 
 export default defineConfig({
+  staged: {
+    "*.{js,mjs,ts,mts,tsx,md,css,scss,json,yaml,yml,html}": "prettier --write",
+    "*.{js,mjs,ts,mts,tsx}":
+      "vp lint --deny-warnings --no-error-on-unmatched-pattern",
+    // Return a command so staged filenames are not passed as test filters.
+    "{*.{js,mjs,ts,mts,tsx,snap},package.json,pnpm-lock.yaml,.nvmrc}": () =>
+      "pnpm test:versions",
+  },
   pack: {
     entry: { "draftjs-filters": "src/lib/index.ts" },
     format: ["esm", "cjs"],
