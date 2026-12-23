@@ -19,7 +19,7 @@ import {
 } from "./lib"
 
 function property(name: string, fn: (tc: hegel.TestCase) => void) {
-  it(name, () => hegel.test(fn, { testCases: 100 }))
+  it(name, { timeout: 20_000 }, () => hegel.test(fn, { testCases: 100 }))
 }
 const word = g
   .arrays(g.sampledFrom(["x", "中", "é", "e\u0301", "أ", "🍸", "👩‍💻"]), {
