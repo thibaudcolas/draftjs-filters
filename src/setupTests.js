@@ -1,4 +1,4 @@
-import { expect, vi } from "vitest"
+import { expect } from "vite-plus/test"
 
 // https://github.com/jest-community/snapshot-diff
 const SNAPSHOT_TITLE = "Snapshot Diff:\n"
@@ -10,16 +10,6 @@ expect.addSnapshotSerializer({
   print(value) {
     return value
   },
-})
-
-vi.mock("draft-js", async () => {
-  const packages = {
-    "0.10": "draft-js-10",
-    0.11: "draft-js",
-  }
-  const version = process.env.DRAFTJS_VERSION || "0.11"
-
-  return await vi.importActual(packages[version])
 })
 
 const consoleWarn = console.warn

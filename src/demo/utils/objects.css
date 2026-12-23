@@ -3,9 +3,9 @@
 }
 
 blockquote {
-  border-left: 1px solid #e5e5e5;
+  border-inline-start: 1px solid #e5e5e5;
   padding: 0 0 0 20px;
-  margin-left: 0;
+  margin-inline-start: 0;
   font-style: italic;
 }
 
@@ -42,5 +42,5 @@ h4:hover .anchor {
 }
 
 .list-inline > li + li {
-  margin-left: 0.5rem;
+  margin-inline-start: 0.5rem;
 }

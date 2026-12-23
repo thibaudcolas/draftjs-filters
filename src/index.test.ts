@@ -21,5 +21,3 @@ describe("demo", () => {
     expect(document.body.innerHTML).toBe("")
   })
 })
-
-export {}
