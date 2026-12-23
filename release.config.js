@@ -56,7 +56,7 @@ export default {
     },
     {
       path: "@semantic-release/exec",
-      cmd: "prettier --write CHANGELOG.md && rm -rf .git/hooks",
+      cmd: "prettier --write CHANGELOG.md",
     },
     // "@semantic-release/npm",
     {
