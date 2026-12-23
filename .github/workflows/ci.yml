@@ -6,6 +6,9 @@ on:
   pull_request:
 jobs:
   test:
+    env:
+      # Use the runner’s installed Chrome with its Ubuntu sandbox profile.
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
     runs-on: ubuntu-latest
     steps:
       - run: echo "commits_count_incr=$(($COUNT+1))" >> $GITHUB_ENV
